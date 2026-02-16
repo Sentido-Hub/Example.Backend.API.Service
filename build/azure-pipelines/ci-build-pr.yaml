@@ -1,0 +1,38 @@
+variables:
+  major: 0
+  # Creates a pipeline run version which references the Azure DevOps WI number e.g. 0.12345.0.1, 0.12345.0.2 etc. NB: This only works for pr build triggers
+  minor: $[coalesce(replace(replace(variables['System.PullRequest.SourceBranch'], 'refs/heads/feature/', ''), 'refs/heads/workitem/', ''), '0')]
+  patch: 0
+  build: $[counter(variables['minor'], 0)]
+  
+
+name: $(major).$(minor).$(patch).$(build)
+
+trigger: none
+
+stages:
+- stage: CI_Build_PR
+  displayName: Build, Test, Analyse
+  jobs:
+  - job: BuildTestAnalyse
+    timeoutInMinutes: 30
+    pool:
+      vmImage: windows-latest
+    steps:
+    - task: UseDotNet@2
+      displayName: UseDotNet8
+      inputs:
+        version: '8.0.x'
+        includePreviewVersions: true # Required for preview versions
+
+    - template: ./templates/build-solution.yml
+      parameters:
+        solutionName: 'Example.Project.sln'
+
+    - task: DotNetCoreCLI@2
+      displayName: Run Tests
+      inputs:
+        command: 'test'
+        projects: '**/test/*/*[Tt]ests/*.csproj'
+        configuration: '--configuration $(buildConfiguration)'
+        publishTestResults: true

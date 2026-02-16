@@ -1,0 +1,15 @@
+{
+    "IsEncrypted": false,
+    "Values": {
+        "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+        "FUNCTIONS_INPROC_NET8_ENABLED": "1",
+        "FUNCTIONS_WORKER_RUNTIME": "dotnet",
+        "CosmosDb:ConnectionString": "<YOUR_COSMOS_DB_CONNECTION_STRING>",
+        "CosmosDb:DatabaseName": "<YOUR_DATABASE_NAME>",
+        "CosmosDb:PostContainerName": "<YOUR_POST_CONTAINER_NAME>",
+        "CosmosDb:CommentContainerName": "<YOUR_COMMENT_CONTAINER_NAME>",
+        "BlobStorage:ConnectionString": "<YOUR_BLOB_STORAGE_CONNECTION_STRING>",
+        "BlobStorage:RawImageContainerName": "<YOUR_RAW_IMAGE_CONTAINER_NAME>",
+        "BlobStorage:ProcessedImageContainerName": "<YOUR_PROCESSED_IMAGE_CONTAINER_NAME>"
+    }
+}

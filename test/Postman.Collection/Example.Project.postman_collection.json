@@ -1,0 +1,218 @@
+{
+	"info": {
+		"_postman_id": "6ad73923-b072-4e93-8e3f-3d221cdddd02",
+		"name": "Example.Project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20429272"
+	},
+	"item": [
+		{
+			"name": "local",
+			"item": [
+				{
+					"name": "Retrieve Posts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "userId",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://{{Host}}/api/posts",
+							"protocol": "http",
+							"host": [
+								"{{Host}}"
+							],
+							"path": [
+								"api",
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\" : \"{{$guid}}\",\r\n    \"postUserId\": \"{{PostUserId}}\",\r\n    \"text\": \"This is a comment!\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{Host}}/api/posts/{{PostId}}/comment",
+							"protocol": "http",
+							"host": [
+								"{{Host}}"
+							],
+							"path": [
+								"api",
+								"posts",
+								"{{PostId}}",
+								"comment"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "userId",
+								"value": "{{$guid}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"{{AuthUserId}}\",\r\n  \"postUserId\" : \"{{PostUserId}}\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{Host}}/api/posts/{{PostId}}/comments/{{CommentId}}",
+							"protocol": "http",
+							"host": [
+								"{{Host}}"
+							],
+							"path": [
+								"api",
+								"posts",
+								"{{PostId}}",
+								"comments",
+								"{{CommentId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Post",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\": \"{{$guid}}\",\r\n    \"caption\": \"This is my post!\",\r\n    \"imageUrl\": \"https://{{BlobStorage}}.blob.core.windows.net/{{RawImageContainerName}}/image.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{Host}}/api/post",
+							"protocol": "http",
+							"host": [
+								"{{Host}}"
+							],
+							"path": [
+								"api",
+								"post"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "Host",
+			"value": "localhost:7071",
+			"type": "default"
+		},
+		{
+			"key": "CommentId",
+			"value": "92a5ecd6-99f2-4918-a03e-0238ecc961d9",
+			"type": "default"
+		},
+		{
+			"key": "PostId",
+			"value": "bd3422cf-58b8-4fd8-a657-138df6a69ea1"
+		},
+		{
+			"key": "BlobStorage",
+			"value": "tktrtestrgb199",
+			"type": "default"
+		},
+		{
+			"key": "RawImageContainerName",
+			"value": "rawimages",
+			"type": "default"
+		},
+		{
+			"key": "AuthUserId",
+			"value": "8495c2c6-e08e-4275-9514-83c5d422584c",
+			"type": "default"
+		},
+		{
+			"key": "PostUserId",
+			"value": "f546abf8-f61c-423d-9aea-f68649c4fa63",
+			"type": "default"
+		}
+	]
+}

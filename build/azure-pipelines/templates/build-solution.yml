@@ -1,0 +1,10 @@
+parameters:
+  solutionName: ''
+
+steps:
+  - task: DotNetCoreCLI@2
+    displayName: 'Build Solution ${{ parameters.solutionName }}'
+    inputs:
+      command: 'build'
+      projects: ${{ parameters.solutionName }}
+      configuration: 'Release'

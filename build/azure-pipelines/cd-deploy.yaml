@@ -1,0 +1,55 @@
+parameters:
+- name: major
+  displayName: Version.Major
+  type: number
+  default: 1
+- name: minor
+  displayName: Version.Minor
+  type: number
+  default: 0
+- name: patch
+  displayName: Version.Patch
+  type: number
+  default: 0
+
+variables:
+  buildCounter: $[counter(${{ parameters.minor }}, 0)]
+  assemblyVersion: ${{ parameters.major }}.${{ parameters.minor }}.${{ parameters.patch }}
+
+name: $(assemblyVersion).$(buildCounter)-$(Build.BuildId)
+
+trigger:
+  batch: true
+  branches:
+    include:
+    - main
+
+stages:
+- stage: BuildAndPublish
+  displayName: Build and Publish Services
+  jobs:
+  - job: BuildTestAnalyseJob
+    timeoutInMinutes: 30
+    pool:
+      vmImage: windows-2022
+    steps:
+    - task: UseDotNet@2
+      displayName: UseDotNet8
+      inputs:
+        version: '8.0.x'
+        includePreviewVersions: true # Required for preview versions
+
+    - template: ./templates/build-solution.yml
+      parameters:
+        solutionName: 'Example.Project.sln'
+
+- stage: DeployToTest
+  displayName: Deploy to Test environment
+
+- stage: DeployToUAT
+  displayName: Deploy to UAT environment
+  dependsOn: DeployToTest
+
+- stage: DeployToProduction
+  displayName: Deploy to Production environment
+  dependsOn: DeployToUAT
